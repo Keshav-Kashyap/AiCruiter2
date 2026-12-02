@@ -112,20 +112,20 @@ const Interview = () => {
 
     console.log(interviewData);
     return (
-        <div className='min-h-screen bg-gray-50 dark:bg-gray-900 px-4 sm:px-6 lg:px-8 pt-8 pb-16'>
+        <div className='min-h-screen bg-background px-4 sm:px-6 lg:px-8 pt-8 pb-16'>
             <div className='max-w-2xl mx-auto'>
                 {/* Header Card */}
-                <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8 mb-8'>
+                <div className='bg-card rounded-xl shadow-lg border border-border p-8 mb-8'>
                     <div className='text-center space-y-6'>
                         {/* Logo and Branding */}
                         <div className="space-y-3">
-                            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
+                            <div className="w-20 h-20 bg-primary/15 border border-primary/30 rounded-full flex items-center justify-center mx-auto shadow-lg p-3">
 
                                 <Image src='/logo2.png' alt="logo" width={200} height={200} />
                             </div>
                             <div>
-                                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">QRA Interview Platform</h1>
-                                <p className="text-gray-500 dark:text-gray-400">Next-generation interview experience</p>
+                                <h1 className="text-2xl font-bold text-card-foreground">QRA Interview Platform</h1>
+                                <p className="text-muted-foreground">Next-generation interview experience</p>
                             </div>
                         </div>
 
@@ -133,12 +133,12 @@ const Interview = () => {
 
                         {/* Interview Details */}
                         <div className="space-y-4">
-                            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                                <h2 className='text-xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2'>
-                                    <Building className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                            <div className="p-4 bg-primary/10 rounded-lg border border-primary/25">
+                                <h2 className='text-xl font-bold text-card-foreground mb-2 flex items-center gap-2'>
+                                    <Building className="w-5 h-5 text-primary" />
                                     {capitalizeFirstLetter(interviewData?.interviewData?.jobPosition) || 'Position Not Specified'}
                                 </h2>
-                                <div className='flex items-center justify-between gap-2 text-gray-600 dark:text-gray-300'>
+                                <div className='flex items-center justify-between gap-2 text-muted-foreground'>
 
                                     <div className='flex items-center gap-2 justify-center'>
 
@@ -158,17 +158,17 @@ const Interview = () => {
                 </div>
 
                 {/* Form Card */}
-                <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8 space-y-6'>
+                <div className='bg-card rounded-xl shadow-lg border border-border p-8 space-y-6'>
                     {/* Form Header */}
                     <div className="text-center space-y-2">
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Join Interview</h3>
-                        <p className="text-gray-500 dark:text-gray-400">Please provide your details to continue</p>
+                        <h3 className="text-xl font-semibold text-card-foreground">Join Interview</h3>
+                        <p className="text-muted-foreground">Please provide your details to continue</p>
                     </div>
 
                     {/* Form Fields */}
                     <div className='space-y-5'>
                         <div>
-                            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="flex items-center gap-2 text-sm font-medium text-card-foreground/85 mb-2">
                                 <User className="w-4 h-4" />
                                 Full Name *
                             </label>
@@ -176,10 +176,10 @@ const Interview = () => {
                                 placeholder="Enter your full name (e.g., John Smith)"
                                 value={userName}
                                 onChange={(event) => setUserName(event.target.value)}
-                                className="h-12 text-base border-gray-300 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400"
+                                className="h-12 text-base border-input-border bg-input focus-visible:border-ring"
                             />
                             {userName.length > 0 && userName.trim().length < 2 && (
-                                <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                                <p className="text-destructive text-xs mt-1 flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3" />
                                     Name must be at least 2 characters
                                 </p>
@@ -187,7 +187,7 @@ const Interview = () => {
                         </div>
 
                         <div>
-                            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="flex items-center gap-2 text-sm font-medium text-card-foreground/85 mb-2">
                                 <Mail className="w-4 h-4" />
                                 Email Address *
                             </label>
@@ -196,10 +196,10 @@ const Interview = () => {
                                 placeholder="Enter your email (e.g., john@example.com)"
                                 value={userEmail}
                                 onChange={(event) => setUserEmail(event.target.value)}
-                                className="h-12 text-base border-gray-300 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400"
+                                className="h-12 text-base border-input-border bg-input focus-visible:border-ring"
                             />
                             {userEmail.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail) && (
-                                <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                                <p className="text-destructive text-xs mt-1 flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3" />
                                     Please enter a valid email address
                                 </p>
@@ -208,26 +208,26 @@ const Interview = () => {
                     </div>
 
                     {/* Pre-Interview Checklist */}
-                    <div className='p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800'>
+                    <div className='p-4 bg-secondary/50 rounded-lg border border-border'>
                         <div className="flex items-start gap-3">
-                            <Info className='w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0' />
+                            <Info className='w-5 h-5 text-primary mt-0.5 flex-shrink-0' />
                             <div className="space-y-3">
-                                <h4 className='font-semibold text-gray-900 dark:text-white'>Before You Begin</h4>
+                                <h4 className='font-semibold text-card-foreground'>Before You Begin</h4>
                                 <div className="space-y-2">
-                                    <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                                        <CheckCircle className="w-4 h-4 text-green-500" />
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <CheckCircle className="w-4 h-4 text-emerald-400" />
                                         Test your camera and microphone
                                     </div>
-                                    <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                                        <CheckCircle className="w-4 h-4 text-green-500" />
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <CheckCircle className="w-4 h-4 text-emerald-400" />
                                         Ensure stable internet connection
                                     </div>
-                                    <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                                        <CheckCircle className="w-4 h-4 text-green-500" />
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <CheckCircle className="w-4 h-4 text-emerald-400" />
                                         Find a quiet, well-lit space
                                     </div>
-                                    <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                                        <CheckCircle className="w-4 h-4 text-green-500" />
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <CheckCircle className="w-4 h-4 text-emerald-400" />
                                         Close unnecessary applications
                                     </div>
                                 </div>
@@ -239,8 +239,8 @@ const Interview = () => {
                     <Button
                         disabled={loading || !formValid}
                         className={`w-full h-14 text-lg font-semibold transition-all duration-200 ${formValid
-                            ? 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700'
-                            : 'bg-gray-300 dark:bg-gray-600'
+                            ? 'btn-primary'
+                            : 'bg-muted text-muted-foreground'
                             } ${loading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                         onClick={onJoinInterview}
                     >
@@ -260,7 +260,7 @@ const Interview = () => {
                     {/* Form Validation Message */}
                     {!formValid && (userName.length > 0 || userEmail.length > 0) && (
                         <div className="text-center">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <p className="text-sm text-muted-foreground">
                                 Please complete all required fields to continue
                             </p>
                         </div>
@@ -269,7 +269,7 @@ const Interview = () => {
 
                 {/* Footer */}
                 <div className="text-center mt-8">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                         Having trouble? Make sure you have the correct interview link.
                     </p>
                 </div>

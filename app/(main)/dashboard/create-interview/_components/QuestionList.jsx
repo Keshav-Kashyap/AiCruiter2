@@ -137,39 +137,39 @@ const QuestionList = ({ formData, onCreateLink }) => {
                         <div className='relative'>
                             <div className='absolute -inset-2 bg-blue-500 rounded-full blur opacity-20 animate-pulse'></div>
                             <div className='relative w-16 h-16 bg-blue-100 dark:bg-blue-800/50 rounded-full flex items-center justify-center'>
-                                <Brain className='w-8 h-8 text-blue-600 dark:text-blue-400 animate-pulse' />
+                                <Brain className='w-8 h-8 text-primary animate-pulse' />
                             </div>
                         </div>
 
                         <div className='flex-1'>
                             <div className='flex items-center gap-2 mb-2'>
-                                <Loader2Icon className='animate-spin w-5 h-5 text-blue-600 dark:text-blue-400' />
-                                <h2 className='text-xl font-bold text-gray-900 dark:text-white'>
+                                <Loader2Icon className='animate-spin w-5 h-5 text-primary' />
+                                <h2 className='text-xl font-bold text-card-foreground'>
                                     Generating Interview Questions...
                                 </h2>
-                                <Sparkles className='w-5 h-5 text-yellow-500 animate-pulse' />
+                                <Sparkles className='w-5 h-5 text-primary animate-pulse' />
                             </div>
-                            <p className='text-gray-600 dark:text-gray-300 text-sm leading-relaxed'>
+                            <p className='text-muted-foreground text-sm leading-relaxed'>
                                 Our AI is analyzing your job requirements and creating personalized interview questions tailored to your specific needs.
                                 {retryAttempt > 1 && (
-                                    <span className="block mt-1 font-medium text-amber-600 dark:text-amber-400">
+                                    <span className="block mt-1 font-medium text-amber-400">
                                         (Attempt {retryAttempt} of 3...)
                                     </span>
                                 )}
                             </p>
 
                             {/* Progress Steps */}
-                            <div className='mt-4 flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400'>
+                            <div className='mt-4 flex items-center gap-4 text-xs text-muted-foreground'>
                                 <div className='flex items-center gap-1'>
-                                    <div className='w-2 h-2 bg-blue-500 rounded-full animate-pulse'></div>
+                                    <div className='w-2 h-2 bg-primary rounded-full animate-pulse'></div>
                                     <span>Analyzing job description</span>
                                 </div>
                                 <div className='flex items-center gap-1'>
-                                    <div className='w-2 h-2 bg-blue-300 rounded-full animate-pulse' style={{ animationDelay: '0.5s' }}></div>
+                                    <div className='w-2 h-2 bg-primary/70 rounded-full animate-pulse' style={{ animationDelay: '0.5s' }}></div>
                                     <span>Creating questions</span>
                                 </div>
                                 <div className='flex items-center gap-1'>
-                                    <div className='w-2 h-2 bg-blue-200 rounded-full animate-pulse' style={{ animationDelay: '1s' }}></div>
+                                    <div className='w-2 h-2 bg-primary/40 rounded-full animate-pulse' style={{ animationDelay: '1s' }}></div>
                                     <span>Finalizing</span>
                                 </div>
                             </div>
@@ -180,22 +180,22 @@ const QuestionList = ({ formData, onCreateLink }) => {
 
             {/* Error State */}
             {hasError && !loading && (
-                <div className='p-8 bg-gradient-to-r from-red-50 to-amber-50 dark:from-red-900/20 dark:to-amber-900/20 rounded-2xl border border-red-200 dark:border-red-700/50 shadow-lg text-center space-y-6'>
-                    <div className='mx-auto w-16 h-16 bg-red-100 dark:bg-red-800/50 rounded-full flex items-center justify-center'>
-                        <AlertTriangle className='w-8 h-8 text-red-600 dark:text-red-400' />
+                <div className='p-8 bg-card rounded-2xl border border-destructive/40 shadow-lg text-center space-y-6'>
+                    <div className='mx-auto w-16 h-16 bg-destructive/15 rounded-full flex items-center justify-center'>
+                        <AlertTriangle className='w-8 h-8 text-destructive' />
                     </div>
                     <div>
-                        <h3 className='text-xl font-bold text-gray-900 dark:text-white mb-2'>
+                        <h3 className='text-xl font-bold text-card-foreground mb-2'>
                             Failed to Generate Questions
                         </h3>
-                        <p className='text-gray-600 dark:text-gray-300 text-sm max-w-md mx-auto leading-relaxed'>
+                        <p className='text-muted-foreground text-sm max-w-md mx-auto leading-relaxed'>
                             The AI server couldn't generate interview questions right now. Please try again after some time or return to the dashboard.
                         </p>
                     </div>
                     <div className='flex flex-wrap justify-center gap-4 pt-2'>
                         <Button
                             onClick={() => GenerateQuestionList()}
-                            className='bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white flex items-center gap-2 px-6 py-2.5 rounded-xl transition-all duration-200 hover:scale-105 shadow-md'
+                            className='btn-primary flex items-center gap-2 px-6 py-2.5 rounded-xl transition-all duration-200 hover:scale-105 shadow-md'
                         >
                             <RefreshCw className='w-4 h-4' />
                             Try Again
@@ -203,7 +203,7 @@ const QuestionList = ({ formData, onCreateLink }) => {
                         <Button
                             variant='outline'
                             onClick={() => router.push('/dashboard')}
-                            className='border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 flex items-center gap-2 px-6 py-2.5 rounded-xl transition-all duration-200 hover:scale-105'
+                            className='flex items-center gap-2 px-6 py-2.5 rounded-xl transition-all duration-200 hover:scale-105'
                         >
                             <LayoutDashboard className='w-4 h-4' />
                             Go to Dashboard
@@ -216,16 +216,16 @@ const QuestionList = ({ formData, onCreateLink }) => {
             {questionList?.length > 0 && !loading && !hasError && (
                 <div className="space-y-6">
                     {/* Success Header */}
-                    <div className='p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl border border-green-200 dark:border-green-700/50 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
+                    <div className='p-6 bg-card rounded-2xl border border-border shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
                         <div className='flex items-center gap-4'>
-                            <div className='w-12 h-12 bg-green-100 dark:bg-green-800/50 rounded-full flex items-center justify-center shrink-0'>
-                                <CheckCircle className='w-6 h-6 text-green-600 dark:text-green-400' />
+                            <div className='w-12 h-12 bg-emerald-500/15 rounded-full flex items-center justify-center shrink-0'>
+                                <CheckCircle className='w-6 h-6 text-emerald-400' />
                             </div>
                             <div>
-                                <h3 className='text-lg font-bold text-gray-900 dark:text-white mb-1'>
+                                <h3 className='text-lg font-bold text-card-foreground mb-1'>
                                     Questions Generated Successfully!
                                 </h3>
-                                <p className='text-sm text-gray-600 dark:text-gray-300'>
+                                <p className='text-sm text-muted-foreground'>
                                     {questionList.length} personalized questions ready for your interview
                                 </p>
                             </div>
@@ -234,7 +234,7 @@ const QuestionList = ({ formData, onCreateLink }) => {
                         <Button
                             onClick={onFinish}
                             disabled={saveLoading || loading || questionList.length === 0}
-                            className='bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 dark:from-blue-500 dark:to-indigo-500 dark:hover:from-blue-600 dark:hover:to-indigo-600 text-white py-2.5 px-5 transition-all duration-200 hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 group rounded-xl shrink-0'
+                            className='btn-primary py-2.5 px-5 transition-all duration-200 hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 group rounded-xl shrink-0'
                         >
                             {saveLoading ? (
                                 <>
@@ -251,7 +251,7 @@ const QuestionList = ({ formData, onCreateLink }) => {
                     </div>
 
                     {/* Questions Container */}
-                    <div className='bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700'>
+                    <div className='bg-card rounded-2xl shadow-lg border border-border'>
                         <QuestionListContainer questionList={questionList} />
                     </div>
                 </div>
@@ -260,12 +260,12 @@ const QuestionList = ({ formData, onCreateLink }) => {
             {/* Create Interview Button */}
             {questionList?.length > 0 && !loading && !hasError && (
                 <div className='flex justify-center pt-6'>
-                    <div className='bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 w-full max-w-md'>
+                    <div className='bg-card p-6 rounded-2xl shadow-lg border border-border w-full max-w-md'>
                         <div className='text-center mb-4'>
-                            <h4 className='text-lg font-semibold text-gray-900 dark:text-white mb-2'>
+                            <h4 className='text-lg font-semibold text-card-foreground mb-2'>
                                 Ready to Create Interview?
                             </h4>
-                            <p className='text-sm text-gray-600 dark:text-gray-300'>
+                            <p className='text-sm text-muted-foreground'>
                                 This will save your questions and generate a shareable interview link
                             </p>
                         </div>
@@ -273,7 +273,7 @@ const QuestionList = ({ formData, onCreateLink }) => {
                         <Button
                             onClick={onFinish}
                             disabled={saveLoading || loading || questionList.length === 0}
-                            className='w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 dark:from-blue-500 dark:to-indigo-500 dark:hover:from-blue-600 dark:hover:to-indigo-600 text-white py-3 px-6 transition-all duration-200 hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-lg group rounded-xl'
+                            className='btn-primary w-full py-3 px-6 transition-all duration-200 hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-lg group rounded-xl'
                         >
                             {saveLoading ? (
                                 <>
@@ -290,7 +290,7 @@ const QuestionList = ({ formData, onCreateLink }) => {
 
                         {saveLoading && (
                             <div className='mt-4 text-center'>
-                                <p className='text-xs text-gray-500 dark:text-gray-400'>
+                                <p className='text-xs text-muted-foreground'>
                                     Saving interview questions and generating link...
                                 </p>
                             </div>

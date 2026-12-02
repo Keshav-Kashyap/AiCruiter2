@@ -1,35 +1,48 @@
 "use client"
 
 import React, { useState } from 'react';
-import { Plus, Trash2, Download, Loader2, FileText, Sparkles, Save } from 'lucide-react';
+import { ArrowLeft, Plus, Trash2, Download, Loader2, FileText, Sparkles, LayoutTemplate } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
+import ResumeTemplateGallery from './ResumeTemplateGallery';
+
+const EMPTY_RESUME_DATA = {
+    personalInfo: {
+        fullName: '',
+        email: '',
+        phone: '',
+        location: '',
+        linkedin: '',
+        portfolio: ''
+    },
+    summary: '',
+    experience: [
+        { company: '', position: '', duration: '', description: '' }
+    ],
+    education: [
+        { institution: '', degree: '', year: '', gpa: '' }
+    ],
+    skills: [],
+    projects: [
+        { name: '', description: '', technologies: '', link: '' }
+    ]
+};
 
 const ResumeBuilder = () => {
+    const [selectedTemplate, setSelectedTemplate] = useState(null);
     const [generating, setGenerating] = useState(false);
-    const [resumeData, setResumeData] = useState({
-        personalInfo: {
-            fullName: '',
-            email: '',
-            phone: '',
-            location: '',
-            linkedin: '',
-            portfolio: ''
-        },
-        summary: '',
-        experience: [
-            { company: '', position: '', duration: '', description: '' }
-        ],
-        education: [
-            { institution: '', degree: '', year: '', gpa: '' }
-        ],
-        skills: [],
-        projects: [
-            { name: '', description: '', technologies: '', link: '' }
-        ]
-    });
+    const [resumeData, setResumeData] = useState(EMPTY_RESUME_DATA);
+
+    const handleSelectTemplate = (template, withSample = false) => {
+        setSelectedTemplate(template);
+        if (withSample && template.sampleData) {
+            setResumeData(JSON.parse(JSON.stringify(template.sampleData)));
+        } else {
+            setResumeData(JSON.parse(JSON.stringify(EMPTY_RESUME_DATA)));
+        }
+    };
 
     const [newSkill, setNewSkill] = useState('');
 
@@ -135,7 +148,7 @@ const ResumeBuilder = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(resumeData),
+                body: JSON.stringify({ ...resumeData, templateId: selectedTemplate?.id || 'modern-tech' }),
             });
 
             if (!response.ok) {
@@ -169,7 +182,7 @@ const ResumeBuilder = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(resumeData),
+                body: JSON.stringify({ ...resumeData, templateId: selectedTemplate?.id || 'modern-tech' }),
             });
 
             if (!response.ok) {
@@ -187,24 +200,57 @@ const ResumeBuilder = () => {
         }
     };
 
+    if (!selectedTemplate) {
+        return <ResumeTemplateGallery onSelectTemplate={handleSelectTemplate} />;
+    }
+
     return (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-            <div className="flex items-center justify-between mb-6">
+        <div className="bg-card rounded-2xl shadow-lg border border-border p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-5 border-b border-border">
                 <div className="flex items-center gap-3">
-                    <div className="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
-                        <FileText className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                    <div className="p-3 bg-primary/15 rounded-xl">
+                        <FileText className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Resume Builder</h2>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Create a professional resume from scratch</p>
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                            <h2 className="text-2xl font-bold text-card-foreground">Resume Builder</h2>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 text-primary border border-primary/25 px-2.5 py-0.5 text-xs font-medium">
+                                <LayoutTemplate className="w-3 h-3" />
+                                {selectedTemplate.name}
+                            </span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">Customize your resume details below</p>
                     </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleSelectTemplate(selectedTemplate, true)}
+                        className="text-xs"
+                    >
+                        <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                        Fill Sample
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelectedTemplate(null)}
+                        className="text-xs"
+                    >
+                        <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
+                        Change Template
+                    </Button>
                 </div>
             </div>
 
             <div className="space-y-8">
                 {/* Personal Information */}
                 <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Personal Information</h3>
+                    <h3 className="text-lg font-semibold text-card-foreground mb-4">Personal Information</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Input
                             placeholder="Full Name *"
@@ -242,7 +288,7 @@ const ResumeBuilder = () => {
 
                 {/* Professional Summary */}
                 <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Professional Summary</h3>
+                    <h3 className="text-lg font-semibold text-card-foreground mb-4">Professional Summary</h3>
                     <Textarea
                         placeholder="Write a brief professional summary about yourself..."
                         value={resumeData.summary}
@@ -254,7 +300,7 @@ const ResumeBuilder = () => {
                 {/* Experience */}
                 <div>
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Work Experience</h3>
+                        <h3 className="text-lg font-semibold text-card-foreground">Work Experience</h3>
                         <Button onClick={addExperience} size="sm" variant="outline">
                             <Plus className="w-4 h-4 mr-1" />
                             Add Experience
@@ -262,9 +308,9 @@ const ResumeBuilder = () => {
                     </div>
                     <div className="space-y-4">
                         {resumeData.experience.map((exp, index) => (
-                            <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <div key={index} className="p-4 border border-border rounded-lg">
                                 <div className="flex justify-between items-start mb-3">
-                                    <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Experience {index + 1}</h4>
+                                    <h4 className="text-sm font-medium text-foreground/85">Experience {index + 1}</h4>
                                     {resumeData.experience.length > 1 && (
                                         <Button
                                             onClick={() => removeExperience(index)}
@@ -309,7 +355,7 @@ const ResumeBuilder = () => {
                 {/* Education */}
                 <div>
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Education</h3>
+                        <h3 className="text-lg font-semibold text-card-foreground">Education</h3>
                         <Button onClick={addEducation} size="sm" variant="outline">
                             <Plus className="w-4 h-4 mr-1" />
                             Add Education
@@ -317,9 +363,9 @@ const ResumeBuilder = () => {
                     </div>
                     <div className="space-y-4">
                         {resumeData.education.map((edu, index) => (
-                            <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <div key={index} className="p-4 border border-border rounded-lg">
                                 <div className="flex justify-between items-start mb-3">
-                                    <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Education {index + 1}</h4>
+                                    <h4 className="text-sm font-medium text-foreground/85">Education {index + 1}</h4>
                                     {resumeData.education.length > 1 && (
                                         <Button
                                             onClick={() => removeEducation(index)}
@@ -360,7 +406,7 @@ const ResumeBuilder = () => {
 
                 {/* Skills */}
                 <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Skills</h3>
+                    <h3 className="text-lg font-semibold text-card-foreground mb-4">Skills</h3>
                     <div className="flex gap-2 mb-3">
                         <Input
                             placeholder="Add a skill (e.g., JavaScript, React, Python)"
@@ -374,11 +420,11 @@ const ResumeBuilder = () => {
                     </div>
                     <div className="flex flex-wrap gap-2">
                         {resumeData.skills.map((skill, index) => (
-                            <div key={index} className="flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-sm">
+                            <div key={index} className="flex items-center gap-2 bg-primary/15 text-primary border border-primary/25 px-3 py-1 rounded-full text-sm">
                                 <span>{skill}</span>
                                 <button
                                     onClick={() => removeSkill(index)}
-                                    className="hover:text-red-600 dark:hover:text-red-400"
+                                    className="hover:text-destructive"
                                 >
                                     <Trash2 className="w-3 h-3" />
                                 </button>
@@ -390,7 +436,7 @@ const ResumeBuilder = () => {
                 {/* Projects */}
                 <div>
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Projects</h3>
+                        <h3 className="text-lg font-semibold text-card-foreground">Projects</h3>
                         <Button onClick={addProject} size="sm" variant="outline">
                             <Plus className="w-4 h-4 mr-1" />
                             Add Project
@@ -398,9 +444,9 @@ const ResumeBuilder = () => {
                     </div>
                     <div className="space-y-4">
                         {resumeData.projects.map((project, index) => (
-                            <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <div key={index} className="p-4 border border-border rounded-lg">
                                 <div className="flex justify-between items-start mb-3">
-                                    <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Project {index + 1}</h4>
+                                    <h4 className="text-sm font-medium text-foreground/85">Project {index + 1}</h4>
                                     {resumeData.projects.length > 1 && (
                                         <Button
                                             onClick={() => removeProject(index)}
@@ -463,7 +509,7 @@ const ResumeBuilder = () => {
                     <Button
                         onClick={generateResume}
                         disabled={generating}
-                        className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                        className="btn-primary flex-1"
                     >
                         {generating ? (
                             <>

@@ -40,16 +40,16 @@ const ResumePage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-6 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-background py-6 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
                 {/* Tab Navigation */}
                 <div className="flex justify-center mb-6">
-                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-1 inline-flex">
+                    <div className="bg-card rounded-xl shadow-lg border border-border p-1 inline-flex">
                         <button
                             onClick={() => setActiveTab('analyze')}
                             className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${activeTab === 'analyze'
-                                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                ? 'btn-primary shadow-lg'
+                                : 'text-muted-foreground hover:text-foreground'
                                 }`}
                         >
                             <TrendingUp className="w-5 h-5" />
@@ -58,8 +58,8 @@ const ResumePage = () => {
                         <button
                             onClick={() => setActiveTab('build')}
                             className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${activeTab === 'build'
-                                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                ? 'btn-primary shadow-lg'
+                                : 'text-muted-foreground hover:text-foreground'
                                 }`}
                         >
                             <PlusCircle className="w-5 h-5" />
@@ -69,7 +69,7 @@ const ResumePage = () => {
                 </div>
 
                 {/* Content */}
-                <div className="max-w-5xl mx-auto">
+                <div className={activeTab === 'build' ? 'max-w-6xl mx-auto' : 'max-w-5xl mx-auto'}>
                     {activeTab === 'analyze' ? (
                         <div>
                             {!analysisData ? (
@@ -102,95 +102,43 @@ const ResumePage = () => {
 
                 {/* Info Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto">
-                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                    <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                         <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4">
                             <Upload className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                         </div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-lg font-semibold text-card-foreground mb-2">
                             AI-Powered Analysis
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-muted-foreground">
                             Get instant feedback on your resume with our advanced AI technology
                         </p>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                    <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                         <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-4">
                             <TrendingUp className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                         </div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-lg font-semibold text-card-foreground mb-2">
                             ATS Optimization
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-muted-foreground">
                             Ensure your resume passes Applicant Tracking Systems with high scores
                         </p>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                    <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                         <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-4">
                             <PlusCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
                         </div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                        <h3 className="text-lg font-semibold text-card-foreground mb-2">
                             Professional Templates
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-muted-foreground">
                             Build your resume from scratch using professional templates
                         </p>
                     </div>
                 </div>
 
-                {/* Features List */}
-                <div className="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-8 max-w-5xl mx-auto border border-blue-200 dark:border-blue-800">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-                        What Makes Our Resume Analyzer Special?
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="flex items-start gap-3">
-                            <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mt-2" />
-                            <div>
-                                <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                                    Comprehensive Scoring
-                                </h4>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">
-                                    Get detailed scores for each section of your resume
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <div className="w-2 h-2 bg-purple-600 dark:bg-purple-400 rounded-full mt-2" />
-                            <div>
-                                <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                                    Actionable Suggestions
-                                </h4>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">
-                                    Receive specific recommendations to improve your resume
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <div className="w-2 h-2 bg-green-600 dark:bg-green-400 rounded-full mt-2" />
-                            <div>
-                                <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                                    ATS Compatibility
-                                </h4>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">
-                                    Check if your resume is optimized for ATS systems
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <div className="w-2 h-2 bg-orange-600 dark:bg-orange-400 rounded-full mt-2" />
-                            <div>
-                                <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                                    Resume Builder
-                                </h4>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">
-                                    Create professional resumes from scratch with AI assistance
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     );

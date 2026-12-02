@@ -30,7 +30,19 @@ export async function POST(request) {
 }
 
 function generateResumeHTML(data) {
-    const { personalInfo, summary, experience, education, skills, projects } = data;
+    const { personalInfo, summary, experience, education, skills, projects, templateId = 'modern-tech' } = data;
+    const accentMap = {
+        'editorial-crimson': '#b91c1c',
+        'sky-serif': '#3b82f6',
+        'sage-studio': '#4d5d4e',
+        'noir-minimal': '#111827',
+        'charcoal-split': '#27272a',
+        'violet-ats': '#7c3aed',
+        'slate-header': '#475569',
+        'classic-ats': '#0f172a',
+    };
+    const accent = accentMap[templateId] || '#2563eb';
+    const fontFamily = (templateId === 'sky-serif' || templateId === 'classic-ats') ? "'Georgia', serif" : "'Arial', sans-serif";
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +58,7 @@ function generateResumeHTML(data) {
         }
         
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: ${fontFamily};
             line-height: 1.6;
             color: #333;
             max-width: 21cm;
@@ -57,14 +69,14 @@ function generateResumeHTML(data) {
         
         h1 {
             font-size: 32px;
-            color: #2563eb;
+            color: ${accent};
             margin-bottom: 5px;
         }
         
         h2 {
             font-size: 20px;
-            color: #2563eb;
-            border-bottom: 2px solid #2563eb;
+            color: ${accent};
+            border-bottom: 2px solid ${accent};
             padding-bottom: 5px;
             margin-top: 25px;
             margin-bottom: 15px;
@@ -72,7 +84,7 @@ function generateResumeHTML(data) {
         
         h3 {
             font-size: 16px;
-            color: #1e40af;
+            color: ${accent};
             margin-bottom: 5px;
         }
         

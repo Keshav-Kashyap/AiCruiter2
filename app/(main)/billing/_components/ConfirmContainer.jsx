@@ -11,7 +11,7 @@ const ConfirmContainer = ({ selectedPlan, plans }) => {
                     {/* Background glow effect */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-green-500/20 via-emerald-500/20 to-green-500/20 rounded-2xl blur-lg"></div>
 
-                    <div className="relative bg-gradient-to-br from-white/90 to-green-50/50 dark:from-gray-800/90 dark:to-green-900/20 backdrop-blur-sm rounded-2xl shadow-2xl p-10 border border-gray-200/50 dark:border-gray-700/50 border-l-4 border-l-green-500 dark:border-l-green-400">
+                    <div className="relative bg-gradient-to-br from-white/90 to-green-50/50 dark:from-gray-800/90 dark:to-green-900/20 backdrop-blur-sm rounded-2xl shadow-2xl p-10 border border-border border-l-4 border-l-green-500 dark:border-l-green-400">
 
                         {/* Success Icon */}
                         <div className="text-center mb-8">
@@ -39,17 +39,17 @@ const ConfirmContainer = ({ selectedPlan, plans }) => {
                             </div>
 
                             {/* Plan details */}
-                            <div className="bg-white/60 dark:bg-gray-700/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50 dark:border-gray-600/50 max-w-md mx-auto">
+                            <div className="bg-secondary/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50 dark:border-gray-600/50 max-w-md mx-auto">
                                 <div className="flex items-center justify-center space-x-4 mb-4">
                                     <div className="text-green-600 dark:text-green-400">
                                         {selectedPlanData.icon}
                                     </div>
                                     <div>
-                                        <div className="text-2xl font-bold text-gray-800 dark:text-white">
+                                        <div className="text-2xl font-bold text-card-foreground">
                                             ${selectedPlanData.price}
-                                            <span className="text-lg text-gray-500 dark:text-gray-400 font-normal">/month</span>
+                                            <span className="text-lg text-muted-foreground font-normal">/month</span>
                                         </div>
-                                        <div className="text-sm text-gray-600 dark:text-gray-400">
+                                        <div className="text-sm text-muted-foreground">
                                             {selectedPlanData.features?.length} features included
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@ const ConfirmContainer = ({ selectedPlan, plans }) => {
                             </div>
 
                             {/* Description */}
-                            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-lg mx-auto leading-relaxed">
+                            <p className="text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed">
                                 You're just one click away from unlocking all the powerful features of our {selectedPlanData.name}.
                                 Let's get you started!
                             </p>
@@ -80,7 +80,7 @@ const ConfirmContainer = ({ selectedPlan, plans }) => {
                             </div>
 
                             {/* Security note */}
-                            <div className="flex items-center justify-center space-x-2 text-xs text-gray-500 dark:text-gray-400 mt-6">
+                            <div className="flex items-center justify-center space-x-2 text-xs text-muted-foreground mt-6">
                                 <div className="w-3 h-3 bg-green-500/20 dark:bg-green-400/20 rounded-full flex items-center justify-center">
                                     <div className="w-1.5 h-1.5 bg-green-500 dark:bg-green-400 rounded-full"></div>
                                 </div>

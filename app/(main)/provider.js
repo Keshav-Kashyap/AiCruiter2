@@ -11,7 +11,7 @@ const DashboardProvider = ({ children }) => {
             <AppSidebar />
 
 
-            <div className='  bg-gray-100 dark:bg-gray-900 px-10 py-5 w-full'>
+            <div className='min-h-screen bg-background text-foreground px-4 sm:px-8 lg:px-10 py-5 w-full transition-colors'>
 
 
                 {/* <SidebarTrigger /> */}

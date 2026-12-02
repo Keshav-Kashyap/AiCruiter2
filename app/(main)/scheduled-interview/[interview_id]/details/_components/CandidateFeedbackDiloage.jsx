@@ -200,14 +200,14 @@ function CandidateFeedbackDiloage({ candidate }) {
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline" className='text-primary dark:text-primary-400 hover:bg-primary/10 dark:hover:bg-primary/10 border-primary dark:border-primary-400 transition-all duration-200 shadow-sm'>
+                <Button variant="outline" className='text-primary hover:bg-primary/10 border-primary transition-all duration-200 shadow-sm'>
                     <Trophy className="w-4 h-4 mr-2" />
                     View Report
                 </Button>
             </DialogTrigger>
-            <DialogContent className="w-[95vw] sm:w-[90vw] max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto custom-scrollbar bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 p-4 sm:p-6 md:p-8 rounded-2xl shadow-2xl">
+            <DialogContent className="w-[95vw] sm:w-[90vw] max-w-5xl lg:max-w-6xl max-h-[92vh] overflow-y-auto custom-scrollbar bg-card border-border p-4 sm:p-6 md:p-8 rounded-2xl shadow-2xl">
                 <DialogHeader className="space-y-3">
-                    <DialogTitle className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <DialogTitle className="text-xl sm:text-2xl font-bold text-card-foreground flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <span className="flex items-center gap-2.5">
                             <div className="p-2 rounded-xl bg-primary/10 text-primary dark:bg-primary/20 shrink-0">
                                 <FileText className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -229,50 +229,50 @@ function CandidateFeedbackDiloage({ candidate }) {
                         {loading ? (
                             <div className="py-16 flex flex-col items-center justify-center space-y-4">
                                 <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+                                <p className="text-sm font-semibold text-muted-foreground">
                                     Fetching candidate feedback from Supabase...
                                 </p>
                             </div>
                         ) : (
                             <div className='mt-4 space-y-5 sm:space-y-6'>
                                 {/* Candidate Header Card */}
-                                <div className='p-4 sm:p-6 bg-gradient-to-br from-indigo-50/90 via-purple-50/40 to-blue-50/90 dark:from-indigo-950/40 dark:via-purple-950/20 dark:to-blue-950/40 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 shadow-sm relative overflow-hidden'>
-                                    <div className="absolute top-0 right-0 transform translate-x-8 -translate-y-8 w-40 h-40 bg-indigo-400/10 rounded-full blur-2xl pointer-events-none" />
+                                <div className='p-4 sm:p-6 bg-secondary/50 rounded-2xl border border-border shadow-sm relative overflow-hidden'>
+                                    <div className="absolute top-0 right-0 transform translate-x-8 -translate-y-8 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
 
                                     <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 relative z-10'>
                                         <div className='flex items-center gap-3 sm:gap-4'>
                                             <div className='relative shrink-0'>
-                                                <div className='w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center text-white font-extrabold text-xl sm:text-2xl shadow-md'>
+                                                <div className='w-12 h-12 sm:w-16 sm:h-16 bg-primary rounded-2xl flex items-center justify-center text-primary-foreground font-extrabold text-xl sm:text-2xl shadow-md'>
                                                     {activeCandidate?.userName?.[0]?.toUpperCase() || 'C'}
                                                 </div>
-                                                <div className={`absolute -bottom-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white dark:border-gray-900 flex items-center justify-center ${isRecommended ? 'bg-emerald-500' : 'bg-rose-500'}`}>
+                                                <div className={`absolute -bottom-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-card flex items-center justify-center ${isRecommended ? 'bg-emerald-500' : 'bg-rose-500'}`}>
                                                 </div>
                                             </div>
                                             <div className='space-y-0.5 sm:space-y-1 min-w-0'>
-                                                <h3 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2 truncate'>
-                                                    <User className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                                <h3 className='text-lg sm:text-xl font-bold text-card-foreground flex items-center gap-2 truncate'>
+                                                    <User className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
                                                     <span className="truncate">{activeCandidate?.userName || "Candidate"}</span>
                                                 </h3>
-                                                <p className='text-xs sm:text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2 truncate'>
-                                                    <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 shrink-0" />
+                                                <p className='text-xs sm:text-sm text-muted-foreground flex items-center gap-2 truncate'>
+                                                    <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground shrink-0" />
                                                     <span className="truncate">{activeCandidate?.userEmail || "No email provided"}</span>
                                                 </p>
                                             </div>
                                         </div>
 
                                         {/* Overall Score Box */}
-                                        <div className='w-full sm:w-auto bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-3.5 sm:p-4 px-4 sm:px-6 rounded-2xl border border-indigo-100 dark:border-gray-700/60 shadow-sm flex items-center sm:flex-col justify-between sm:justify-center gap-2'>
+                                        <div className='w-full sm:w-auto bg-card/90 backdrop-blur-md p-3.5 sm:p-4 px-4 sm:px-6 rounded-2xl border border-border shadow-sm flex items-center sm:flex-col justify-between sm:justify-center gap-2'>
                                             <div className="flex items-baseline gap-1">
                                                 <span className={`text-2xl sm:text-4xl font-black ${getSkillColor(overallScore)}`}>
                                                     {overallScore}
                                                 </span>
-                                                <span className="text-xs sm:text-sm font-semibold text-gray-400 dark:text-gray-500">
+                                                <span className="text-xs sm:text-sm font-semibold text-muted-foreground">
                                                     /{maxScale}
                                                 </span>
                                             </div>
                                             <div className="flex flex-col items-end sm:items-center gap-1">
                                                 {renderStars(overallScore)}
-                                                <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-gray-500 dark:text-gray-400">
+                                                <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-muted-foreground">
                                                     {scorePercentage}% Score
                                                 </span>
                                             </div>
@@ -297,11 +297,11 @@ function CandidateFeedbackDiloage({ candidate }) {
                                 {feedback?.rating && (
                                     <div className='space-y-3 sm:space-y-4'>
                                         <div className="flex items-center justify-between">
-                                            <h2 className='text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2'>
-                                                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600 dark:text-indigo-400" />
+                                            <h2 className='text-base sm:text-lg font-bold text-card-foreground flex items-center gap-2'>
+                                                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                                                 Skills & Competencies
                                             </h2>
-                                            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                                            <span className="text-xs font-medium text-muted-foreground">
                                                 Scale: 0 - {maxScale}
                                             </span>
                                         </div>
@@ -317,14 +317,14 @@ function CandidateFeedbackDiloage({ candidate }) {
                                                     const fillPercentage = Math.min(100, Math.max(0, (numRating / maxScale) * 100));
 
                                                     return (
-                                                        <div key={skill} className='p-3.5 sm:p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/70 dark:border-gray-700/60 space-y-2.5 sm:space-y-3 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors'>
+                                                        <div key={skill} className='p-3.5 sm:p-4 bg-secondary/50 rounded-xl border border-border space-y-2.5 sm:space-y-3 hover:border-primary/50 transition-colors'>
                                                             <div className='flex items-center justify-between'>
                                                                 <div className="flex items-center gap-2 sm:gap-2.5">
-                                                                    <div className="p-1.5 sm:p-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 shrink-0">
+                                                                    <div className="p-1.5 sm:p-2 rounded-lg bg-primary/15 text-primary shrink-0">
                                                                         <IconComponent className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                                                     </div>
                                                                     <div>
-                                                                        <h3 className='font-bold text-xs sm:text-sm text-gray-900 dark:text-white capitalize'>
+                                                                        <h3 className='font-bold text-xs sm:text-sm text-card-foreground capitalize'>
                                                                             {label}
                                                                         </h3>
                                                                         <span className={`text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full font-bold ${levelBadge.bg}`}>
@@ -336,7 +336,7 @@ function CandidateFeedbackDiloage({ candidate }) {
                                                                     <span className={`font-black text-sm sm:text-base ${getSkillColor(numRating)}`}>
                                                                         {numRating}
                                                                     </span>
-                                                                    <span className="text-[10px] sm:text-xs font-medium text-gray-400">
+                                                                    <span className="text-[10px] sm:text-xs font-medium text-muted-foreground">
                                                                         /{maxScale}
                                                                     </span>
                                                                 </div>
@@ -344,13 +344,13 @@ function CandidateFeedbackDiloage({ candidate }) {
 
                                                             {/* Custom Gradient Progress Bar */}
                                                             <div className="space-y-1">
-                                                                <div className="w-full bg-gray-200 dark:bg-gray-700/60 rounded-full h-2 overflow-hidden">
+                                                                <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
                                                                     <div
                                                                         className={`h-full rounded-full bg-gradient-to-r ${getProgressGradient(numRating)} transition-all duration-500`}
                                                                         style={{ width: `${fillPercentage}%` }}
                                                                     />
                                                                 </div>
-                                                                <div className="flex justify-between text-[10px] text-gray-400 font-medium">
+                                                                <div className="flex justify-between text-[10px] text-muted-foreground font-medium">
                                                                     <span>0</span>
                                                                     <span>{maxScale / 2}</span>
                                                                     <span>{maxScale}</span>
@@ -368,15 +368,15 @@ function CandidateFeedbackDiloage({ candidate }) {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                                         {/* Technical Assessment Card */}
                                         {feedback?.technicalAssessment && (
-                                            <div className="p-4 sm:p-5 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/70 dark:border-gray-700/60 space-y-3">
-                                                <h3 className="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-xs sm:text-sm">
-                                                    <Code className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
+                                            <div className="p-4 sm:p-5 bg-secondary/50 rounded-xl border border-border space-y-3">
+                                                <h3 className="font-bold text-card-foreground flex items-center gap-2 text-xs sm:text-sm">
+                                                    <Code className="w-4 h-4 text-primary shrink-0" />
                                                     Technical Competencies
                                                 </h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                                                     {Object.entries(feedback.technicalAssessment).map(([key, val]) => (
-                                                        <div key={key} className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80 space-y-1 shadow-2xs">
-                                                            <span className="text-gray-500 dark:text-gray-400 block capitalize text-[10px] sm:text-[11px] font-semibold truncate">
+                                                        <div key={key} className="p-2.5 sm:p-3 rounded-xl bg-card border border-border space-y-1 shadow-2xs">
+                                                            <span className="text-muted-foreground block capitalize text-[10px] sm:text-[11px] font-semibold truncate">
                                                                 {key.replace(/([A-Z])/g, ' $1')}
                                                             </span>
                                                             <span className={`inline-block px-2.5 py-0.5 sm:py-1 rounded-md font-bold text-[10px] sm:text-[11px] border ${getAssessmentBadgeStyle(val)}`}>
@@ -390,15 +390,15 @@ function CandidateFeedbackDiloage({ candidate }) {
 
                                         {/* Communication Assessment Card */}
                                         {feedback?.communicationAssessment && (
-                                            <div className="p-4 sm:p-5 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/70 dark:border-gray-700/60 space-y-3">
-                                                <h3 className="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-xs sm:text-sm">
-                                                    <MessageSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                            <div className="p-4 sm:p-5 bg-secondary/50 rounded-xl border border-border space-y-3">
+                                                <h3 className="font-bold text-card-foreground flex items-center gap-2 text-xs sm:text-sm">
+                                                    <MessageSquare className="w-4 h-4 text-primary shrink-0" />
                                                     Communication & Fluency
                                                 </h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                                                     {Object.entries(feedback.communicationAssessment).map(([key, val]) => (
-                                                        <div key={key} className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80 space-y-1 shadow-2xs">
-                                                            <span className="text-gray-500 dark:text-gray-400 block capitalize text-[10px] sm:text-[11px] font-semibold truncate">
+                                                        <div key={key} className="p-2.5 sm:p-3 rounded-xl bg-card border border-border space-y-1 shadow-2xs">
+                                                            <span className="text-muted-foreground block capitalize text-[10px] sm:text-[11px] font-semibold truncate">
                                                                 {key.replace(/([A-Z])/g, ' $1')}
                                                             </span>
                                                             <span className={`inline-block px-2.5 py-0.5 sm:py-1 rounded-md font-bold text-[10px] sm:text-[11px] border ${getAssessmentBadgeStyle(val)}`}>
@@ -455,14 +455,14 @@ function CandidateFeedbackDiloage({ candidate }) {
 
                                 {/* Executive Performance Summary */}
                                 <div className='space-y-2.5 sm:space-y-3'>
-                                    <h2 className='text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2'>
-                                        <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                    <h2 className='text-base sm:text-lg font-bold text-card-foreground flex items-center gap-2'>
+                                        <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
                                         Executive Summary
                                     </h2>
 
-                                    <div className='p-4 sm:p-5 bg-gray-50/90 dark:bg-gray-800/60 rounded-xl border border-gray-200/70 dark:border-gray-700/70 relative overflow-hidden shadow-2xs'>
-                                        <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-purple-600"></div>
-                                        <p className='text-xs sm:text-sm text-gray-700 dark:text-gray-200 leading-relaxed pl-2.5 sm:pl-3 font-normal'>
+                                    <div className='p-4 sm:p-5 bg-secondary/50 rounded-xl border border-border relative overflow-hidden shadow-2xs'>
+                                        <div className="absolute top-0 left-0 w-1.5 h-full bg-primary"></div>
+                                        <p className='text-xs sm:text-sm text-foreground/85 leading-relaxed pl-2.5 sm:pl-3 font-normal'>
                                             {summaryText}
                                         </p>
                                     </div>

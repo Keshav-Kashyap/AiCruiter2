@@ -10,7 +10,7 @@ const InterviewLayout = ({ children }) => {
 
     return (
 
-        <InterviewDataContext.Provider value={{ interviewInfo, setInterviewInfo }}><div className='bg-secondary '>
+        <InterviewDataContext.Provider value={{ interviewInfo, setInterviewInfo }}><div className='min-h-screen bg-background text-foreground'>
 
 
             {children}

@@ -170,29 +170,29 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
 
     return (
         <div className="space-y-6">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
+            <div className="bg-card rounded-xl shadow-lg border border-border p-8">
                 <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
                         <div className={`p-3 rounded-lg ${getScoreBgColor(overallScore)}`}>
                             <Award className={`w-6 h-6 ${getScoreColor(overallScore)}`} />
                         </div>
                         <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Resume Score</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Overall rating based on AI analysis</p>
+                            <h3 className="text-xl font-bold text-card-foreground">Resume Score</h3>
+                            <p className="text-sm text-muted-foreground">Overall rating based on AI analysis</p>
                         </div>
                     </div>
                     <div className="text-center">
                         <div className={`text-5xl font-bold ${getScoreColor(overallScore)}`}>
                             {overallScore}
                         </div>
-                        <div className="text-sm text-gray-500 dark:text-gray-400">/ 100</div>
+                        <div className="text-sm text-muted-foreground">/ 100</div>
                     </div>
                 </div>
 
                 <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Progress</span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">{overallScore}%</span>
+                        <span className="text-sm font-medium text-foreground/85">Progress</span>
+                        <span className="text-sm text-muted-foreground">{overallScore}%</span>
                     </div>
                     <Progress value={overallScore} className="h-3" />
                 </div>
@@ -201,20 +201,20 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                     <div className={`p-4 rounded-lg ${getScoreBgColor(atsScore)}`}>
                         <div className="flex items-center gap-2 mb-1">
                             <Target className={`w-5 h-5 ${getScoreColor(atsScore)}`} />
-                            <span className="font-semibold text-gray-900 dark:text-white">ATS Score</span>
+                            <span className="font-semibold text-card-foreground">ATS Score</span>
                         </div>
                         <div className={`text-2xl font-bold ${getScoreColor(atsScore)}`}>{atsScore}%</div>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Applicant Tracking System compatibility</p>
+                        <p className="text-xs text-muted-foreground mt-1">Applicant Tracking System compatibility</p>
                     </div>
                     <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                         <div className="flex items-center gap-2 mb-1">
                             <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                            <span className="font-semibold text-gray-900 dark:text-white">Improvement Potential</span>
+                            <span className="font-semibold text-card-foreground">Improvement Potential</span>
                         </div>
                         <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
                             {100 - overallScore}%
                         </div>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Room for enhancement</p>
+                        <p className="text-xs text-muted-foreground mt-1">Room for enhancement</p>
                     </div>
                 </div>
             </div>
@@ -226,13 +226,13 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                             <Sparkles className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                            <h4 className="text-xl font-bold text-gray-900 dark:text-white">✨ Resume Improved!</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Your resume has been optimized for 100% ATS compatibility</p>
+                            <h4 className="text-xl font-bold text-card-foreground">✨ Resume Improved!</h4>
+                            <p className="text-sm text-muted-foreground">Your resume has been optimized for 100% ATS compatibility</p>
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 rounded-lg p-4 mb-4 border border-gray-200 dark:border-gray-700">
-                        <pre className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap max-h-96 overflow-y-auto">
+                    <div className="bg-card rounded-lg p-4 mb-4 border border-border">
+                        <pre className="text-sm text-foreground/85 whitespace-pre-wrap max-h-96 overflow-y-auto">
                             {improvedResume}
                         </pre>
                     </div>
@@ -251,14 +251,14 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                     <div className="flex items-center gap-2 mb-4">
                         <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Strengths</h4>
+                        <h4 className="text-lg font-semibold text-card-foreground">Strengths</h4>
                     </div>
                     <ul className="space-y-2">
                         {strengths?.map((strength, index) => (
-                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                            <li key={index} className="flex items-start gap-2 text-sm text-foreground/85">
                                 <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
                                 <span>{strength}</span>
                             </li>
@@ -266,14 +266,14 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                     </ul>
                 </div>
 
-                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                     <div className="flex items-center gap-2 mb-4">
                         {improvedResume ? (
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
                         ) : (
                             <AlertCircle className="w-5 h-5 text-orange-600 dark:text-orange-400" />
                         )}
-                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h4 className="text-lg font-semibold text-card-foreground">
                             {improvedResume ? '✓ All Issues Fixed' : 'Areas to Improve'}
                         </h4>
                     </div>
@@ -287,7 +287,7 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                     ) : (
                         <ul className="space-y-2">
                             {weaknesses?.map((weakness, index) => (
-                                <li key={index} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                <li key={index} className="flex items-start gap-2 text-sm text-foreground/85">
                                     <AlertCircle className="w-4 h-4 text-orange-600 dark:text-orange-400 mt-0.5 flex-shrink-0" />
                                     <span>{weakness}</span>
                                 </li>
@@ -297,33 +297,33 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">Section-wise Analysis</h4>
+                    <h4 className="text-lg font-semibold text-card-foreground">Section-wise Analysis</h4>
                 </div>
                 <div className="space-y-3">
                     {sections?.map((section, index) => (
-                        <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                        <div key={index} className="border border-border rounded-lg p-4">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="font-medium text-gray-900 dark:text-white">{section.name}</span>
+                                <span className="font-medium text-card-foreground">{section.name}</span>
                                 <span className={`font-bold ${getScoreColor(section.score)}`}>{section.score}%</span>
                             </div>
                             <Progress value={section.score} className="h-2 mb-2" />
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{section.comment}</p>
+                            <p className="text-sm text-muted-foreground">{section.comment}</p>
                         </div>
                     ))}
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-card rounded-xl shadow-lg border border-border p-6">
                 <div className="flex items-center gap-2 mb-4">
                     {improvedResume ? (
                         <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
                     ) : (
                         <Lightbulb className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
                     )}
-                    <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    <h4 className="text-lg font-semibold text-card-foreground">
                         {improvedResume ? '✓ All Suggestions Completed' : 'AI Suggestions'}
                     </h4>
                 </div>
@@ -341,10 +341,10 @@ const ResumeAnalysisResult = ({ analysisData, onReanalyze, originalResumeText, f
                                     {improvedResume ? '✓' : index + 1}
                                 </div>
                                 <div className="flex-1">
-                                    <h5 className="font-semibold text-gray-900 dark:text-white mb-1">
+                                    <h5 className="font-semibold text-card-foreground mb-1">
                                         {improvedResume && '✓ '}{suggestion.title}
                                     </h5>
-                                    <p className="text-sm text-gray-700 dark:text-gray-300">
+                                    <p className="text-sm text-foreground/85">
                                         {improvedResume ? 'Completed and optimized' : suggestion.description}
                                     </p>
                                 </div>

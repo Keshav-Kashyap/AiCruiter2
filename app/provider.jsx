@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { UserProvider, useUser } from './context/UserProvider';
+import { AppThemeProvider, useAppTheme } from './context/ThemeContext';
 
 const Provider = ({ children }) => {
     const [queryClient] = useState(
@@ -21,12 +22,14 @@ const Provider = ({ children }) => {
 
     return (
         <QueryClientProvider client={queryClient}>
-            <UserProvider>
-                <div>{children}</div>
-            </UserProvider>
+            <AppThemeProvider>
+                <UserProvider>
+                    <div>{children}</div>
+                </UserProvider>
+            </AppThemeProvider>
         </QueryClientProvider>
     )
 }
 
 export default Provider;
-export { useUser };
+export { useUser, useAppTheme };

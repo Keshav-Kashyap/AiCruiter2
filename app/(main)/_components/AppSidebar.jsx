@@ -19,6 +19,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import ThemeToggle from "@/components/ThemeToggle"
 
 export function AppSidebar() {
     const path = usePathname();
@@ -29,13 +30,13 @@ export function AppSidebar() {
         <TooltipProvider>
             <Sidebar
                 collapsible="icon"
-                className="border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg"
+                className="border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg"
                 style={{
                     "--sidebar-width": "280px",
                     "--sidebar-width-icon": "60px"
                 }}
             >
-                <SidebarHeader className='relative p-4 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700'>
+                <SidebarHeader className='relative p-4 bg-sidebar border-b border-sidebar-border'>
                     <div className="flex items-center justify-center w-full">
                         <div className="flex items-center gap-2 overflow-hidden">
                             {!isCollapsed && (
@@ -47,14 +48,14 @@ export function AppSidebar() {
                                         height={60}
                                         className="w-[50px] h-auto "
                                     />
-                                    <span className="text-xl font-bold text-gray-900 dark:text-gray-100">QRA</span>
+                                    <span className="text-xl font-bold text-sidebar-foreground">QRA</span>
                                 </div>
                             )}
                         </div>
-                        <SidebarTrigger className="ml-auto cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg p-1.5 transition-colors">
+                        <SidebarTrigger className="ml-auto cursor-pointer hover:bg-sidebar-accent rounded-lg p-1.5 transition-colors">
                             {isCollapsed ?
-                                <PanelLeft className="h-6 w-6 text-gray-600 dark:text-gray-400" /> :
-                                <PanelLeftClose className="h-6 w-6 text-gray-600 dark:text-gray-400" />
+                                <PanelLeft className="h-6 w-6 text-muted-foreground" /> :
+                                <PanelLeftClose className="h-6 w-6 text-muted-foreground" />
                             }
                         </SidebarTrigger>
                     </div>
@@ -69,7 +70,7 @@ export function AppSidebar() {
                                         <Link href="/dashboard/create-interview">
                                             <Button
                                                 size="sm"
-                                                className="w-10 h-10 p-0 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105 rounded-xl"
+                                                className="btn-primary w-10 h-10 p-0 shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105 rounded-xl"
                                             >
                                                 <Plus className="h-5 w-5" />
                                             </Button>
@@ -82,7 +83,7 @@ export function AppSidebar() {
                             ) : (
                                 <Link href="/dashboard/create-interview" className="w-full">
                                     <Button
-                                        className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] rounded-xl font-medium"
+                                        className="btn-primary w-full shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] rounded-xl font-medium"
                                     >
                                         <Plus className="h-4 w-4 mr-2" />
                                         Create New Interview
@@ -93,7 +94,7 @@ export function AppSidebar() {
 
                         {!isCollapsed && (
                             <div className="px-3 py-2 mb-3">
-                                <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Menu</h3>
+                                <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Menu</h3>
                             </div>
                         )}
 
@@ -107,9 +108,9 @@ export function AppSidebar() {
                                                     asChild
                                                     className={`
                                                         w-12 h-12 p-0 rounded-xl transition-all duration-200
-                                                        hover:bg-gray-100 dark:hover:bg-gray-700 hover:scale-105 group
+                                                        hover:bg-sidebar-foreground/10 hover:scale-105 group
                                                         ${path === option.path
-                                                            ? 'bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 shadow-sm'
+                                                            ? 'bg-primary/20 border border-primary/40 shadow-sm text-sidebar-foreground'
                                                             : 'hover:shadow-sm'
                                                         }
                                                     `}
@@ -117,8 +118,8 @@ export function AppSidebar() {
                                                     <Link href={option.path} className="flex items-center justify-center w-full h-full">
                                                         <option.icon
                                                             className={`h-5 w-5 transition-colors ${path === option.path
-                                                                ? 'text-blue-600 dark:text-blue-400'
-                                                                : 'text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                                                                ? 'text-sidebar-foreground'
+                                                                : 'text-muted-foreground group-hover:text-sidebar-foreground'
                                                                 }`}
                                                         />
                                                     </Link>
@@ -133,10 +134,10 @@ export function AppSidebar() {
                                             asChild
                                             className={`
                                                 flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200
-                                                hover:bg-gray-50 dark:hover:bg-gray-800 hover:scale-[1.01] hover:shadow-sm group
+                                                hover:bg-sidebar-foreground/10 hover:scale-[1.01] hover:shadow-sm group
                                                 ${path === option.path
-                                                    ? 'bg-blue-50 dark:bg-blue-900/30 border border-blue-200/50 dark:border-blue-700/50 shadow-sm text-blue-700 dark:text-blue-300'
-                                                    : 'text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                                                    ? 'bg-primary/20 border border-primary/40 shadow-sm text-sidebar-foreground'
+                                                    : 'text-sidebar-foreground/80 hover:text-sidebar-foreground'
                                                 }
                                             `}
                                         >
@@ -144,21 +145,21 @@ export function AppSidebar() {
                                                 <div className={`
                                                     w-6 h-6 rounded-lg flex items-center justify-center transition-colors
                                                     ${path === option.path
-                                                        ? 'bg-blue-100 dark:bg-blue-800/50 text-blue-600 dark:text-blue-400'
-                                                        : 'text-gray-500 dark:text-gray-400 group-hover:bg-gray-100 dark:group-hover:bg-gray-700 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                                                        ? 'bg-primary/30 text-sidebar-foreground'
+                                                        : 'text-muted-foreground group-hover:bg-sidebar-foreground/10 group-hover:text-sidebar-foreground'
                                                     }
                                                 `}>
                                                     <option.icon className="h-4 w-4" />
                                                 </div>
                                                 <span className={`text-sm font-medium transition-colors ${path === option.path
-                                                    ? 'text-blue-700 dark:text-blue-300'
-                                                    : 'text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white'
+                                                    ? 'text-sidebar-foreground font-semibold'
+                                                    : 'text-sidebar-foreground/80 group-hover:text-sidebar-foreground'
                                                     }`}>
                                                     {option.name}
                                                 </span>
                                                 {path === option.path && (
                                                     <div className="ml-auto flex items-center">
-                                                        <div className="w-1.5 h-1.5 bg-blue-500 dark:bg-blue-400 rounded-full animate-pulse" />
+                                                        <div className="w-1.5 h-1.5 bg-sidebar-foreground rounded-full animate-pulse" />
                                                     </div>
                                                 )}
                                             </Link>
@@ -170,20 +171,13 @@ export function AppSidebar() {
                     </SidebarGroup>
                 </SidebarContent>
 
-                <SidebarFooter className={`border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 ${isCollapsed ? 'p-2' : 'p-3'}`}>
+                <SidebarFooter className={`border-t border-sidebar-border bg-sidebar ${isCollapsed ? 'p-2' : 'p-3'}`}>
                     {!isCollapsed ? (
                         <div className="space-y-2">
-                            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                                <span className="font-medium">System Online</span>
-                            </div>
-                            <p className="text-xs text-gray-400 dark:text-gray-500 font-medium">© 2024 Interview AI</p>
+                            <ThemeToggle align="left" side="top" className="w-full" />
+                            <p className="text-xs text-muted-foreground/80 font-medium px-1">© 2024 Interview AI</p>
                         </div>
-                    ) : (
-                        <div className="flex justify-center">
-                            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                        </div>
-                    )}
+                    ) : null}
                 </SidebarFooter>
             </Sidebar>
         </TooltipProvider>

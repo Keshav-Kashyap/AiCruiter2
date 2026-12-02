@@ -33,20 +33,20 @@ const InterviewComplete = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-slate-800 flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl dark:shadow-2xl p-8 max-w-md w-full text-center">
+        <div className="min-h-screen bg-background flex items-center justify-center p-4">
+            <div className="bg-card border border-border rounded-2xl shadow-xl p-8 max-w-md w-full text-center">
                 {/* Success Icon */}
                 <div className="mb-6">
-                    <CheckCircle className="w-20 h-20 text-green-500 dark:text-green-400 mx-auto" />
+                    <CheckCircle className="w-20 h-20 text-emerald-400 mx-auto" />
                 </div>
 
                 {/* Title */}
-                <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                <h1 className="text-3xl font-bold text-card-foreground mb-4">
                     Interview Completed!
                 </h1>
 
                 {/* Message */}
-                <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                <p className="text-muted-foreground mb-8 leading-relaxed">
                     Thank you for completing the interview. Your responses have been recorded successfully.
                     We will review your application and get back to you soon.
                 </p>
@@ -56,7 +56,7 @@ const InterviewComplete = () => {
                     <button
                         onClick={handleCheckFeedback}
                         disabled={loadingFeedback || loadingHome}
-                        className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 dark:hover:bg-indigo-500 disabled:bg-indigo-400 dark:disabled:bg-indigo-700 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                        className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
                     >
                         {loadingFeedback ? (
                             <Loader2 className="w-5 h-5 animate-spin" />
@@ -69,7 +69,7 @@ const InterviewComplete = () => {
                     <button
                         onClick={handleGoHome}
                         disabled={loadingHome || loadingFeedback}
-                        className="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-gray-700 dark:text-gray-200 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                        className="btn-secondary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
                     >
                         {loadingHome ? (
                             <Loader2 className="w-5 h-5 animate-spin" />

@@ -34,14 +34,14 @@ const QuestionListContainer = ({ questionList }) => {
         <div className='space-y-6'>
             {/* Header */}
             <div className='flex items-center gap-3 p-6 pb-0'>
-                <div className='w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center'>
-                    <CheckCircle2 className='w-5 h-5 text-blue-600 dark:text-blue-400' />
+                <div className='w-10 h-10 bg-primary/15 rounded-xl flex items-center justify-center'>
+                    <CheckCircle2 className='w-5 h-5 text-primary' />
                 </div>
                 <div>
-                    <h2 className='font-bold text-xl text-gray-900 dark:text-white'>
+                    <h2 className='font-bold text-xl text-card-foreground'>
                         Generated Interview Questions
                     </h2>
-                    <p className='text-sm text-gray-600 dark:text-gray-300'>
+                    <p className='text-sm text-muted-foreground'>
                         {questionList?.length} AI-powered questions ready for your interview
                     </p>
                 </div>
@@ -52,18 +52,18 @@ const QuestionListContainer = ({ questionList }) => {
                 {questionList?.map((item, index) => (
                     <div
                         key={index}
-                        className='group p-5 border border-gray-200 dark:border-gray-600 rounded-2xl bg-gray-50/50 dark:bg-gray-700/30 hover:bg-white dark:hover:bg-gray-700/50 hover:shadow-md transition-all duration-200 hover:scale-[1.01]'
+                        className='group p-5 border border-border rounded-2xl bg-secondary/40 hover:bg-secondary/70 hover:shadow-md transition-all duration-200 hover:scale-[1.01]'
                     >
                         {/* Question Header */}
                         <div className='flex items-start justify-between gap-4 mb-3'>
                             <div className='flex items-center gap-3'>
-                                <div className='w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center flex-shrink-0'>
-                                    <span className='text-sm font-bold text-blue-600 dark:text-blue-400'>
+                                <div className='w-8 h-8 bg-primary/15 rounded-lg flex items-center justify-center flex-shrink-0'>
+                                    <span className='text-sm font-bold text-primary'>
                                         {index + 1}
                                     </span>
                                 </div>
                                 <div className='min-w-0 flex-1'>
-                                    <h3 className='font-semibold text-gray-900 dark:text-white leading-relaxed'>
+                                    <h3 className='font-semibold text-card-foreground leading-relaxed'>
                                         {item.question}
                                     </h3>
                                 </div>
@@ -86,8 +86,8 @@ const QuestionListContainer = ({ questionList }) => {
                                         <div
                                             key={i}
                                             className={`w-2 h-2 rounded-full ${i < (item.difficulty === 'easy' ? 1 : item.difficulty === 'medium' ? 2 : 3)
-                                                ? 'bg-blue-500'
-                                                : 'bg-gray-300 dark:bg-gray-600'
+                                                ? 'bg-primary'
+                                                : 'bg-muted'
                                                 }`}
                                         />
                                     ))}
@@ -100,22 +100,22 @@ const QuestionListContainer = ({ questionList }) => {
 
             {/* Footer Summary */}
             <div className='px-6 pb-2'>
-                <div className='flex items-center justify-between p-4 bg-blue-50/80 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-700/50'>
+                <div className='flex items-center justify-between p-4 bg-primary/10 rounded-xl border border-primary/25'>
                     <div className='flex items-center gap-3'>
-                        <div className='w-8 h-8 bg-blue-100 dark:bg-blue-800/50 rounded-lg flex items-center justify-center'>
-                            <Brain className='w-4 h-4 text-blue-600 dark:text-blue-400' />
+                        <div className='w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center'>
+                            <Brain className='w-4 h-4 text-primary' />
                         </div>
                         <div>
-                            <p className='text-sm font-semibold text-blue-900 dark:text-blue-200'>
+                            <p className='text-sm font-semibold text-card-foreground'>
                                 AI-Generated Questions
                             </p>
-                            <p className='text-xs text-blue-700 dark:text-blue-300'>
+                            <p className='text-xs text-muted-foreground'>
                                 Tailored for your specific job requirements
                             </p>
                         </div>
                     </div>
                     <div className='text-right'>
-                        <p className='text-lg font-bold text-blue-600 dark:text-blue-400'>
+                        <p className='text-lg font-bold text-primary'>
                             {questionList?.length}
                         </p>
                         <p className='text-xs text-blue-700 dark:text-blue-300'>

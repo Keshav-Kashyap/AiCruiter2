@@ -5,15 +5,15 @@ import { Edit2, Save, X } from 'lucide-react';
 
 const ProfileHeader = ({ isEditing, setIsEditing, handleSave, handleCancel, loading }) => {
     return (
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-800 dark:to-purple-800 px-6 py-4">
-            <div className="flex justify-between items-center">
-                <h2 className="text-xl font-semibold text-white">Profile Information</h2>
+        <div className="bg-secondary/40 border-b border-border px-6 py-4">
+            <div className="flex justify-between items-center gap-4">
+                <h2 className="text-lg font-semibold text-card-foreground">Profile Information</h2>
                 {!isEditing ? (
                     <button
                         onClick={() => setIsEditing(true)}
-                        className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105"
+                        className="btn-primary flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
                     >
-                        <Edit2 size={16} />
+                        <Edit2 size={15} />
                         Edit Profile
                     </button>
                 ) : (
@@ -21,16 +21,16 @@ const ProfileHeader = ({ isEditing, setIsEditing, handleSave, handleCancel, load
                         <button
                             onClick={handleSave}
                             disabled={loading}
-                            className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 disabled:bg-emerald-400 text-white px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105 disabled:scale-100"
+                            className="btn-primary flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium disabled:opacity-50 transition-all duration-200"
                         >
-                            <Save size={16} />
+                            <Save size={15} />
                             {loading ? 'Saving...' : 'Save Changes'}
                         </button>
                         <button
                             onClick={handleCancel}
-                            className="flex items-center gap-2 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-all duration-200 hover:scale-105"
+                            className="btn-secondary flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
                         >
-                            <X size={16} />
+                            <X size={15} />
                             Cancel
                         </button>
                     </div>

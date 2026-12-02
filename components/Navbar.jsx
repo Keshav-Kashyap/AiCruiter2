@@ -101,12 +101,8 @@ export default function Navbar({ onDashboard }) {
                 </div>
 
                 {/* Desktop Dashboard Button */}
-                <div className="hidden lg:flex items-center" >
-
+                <div className="hidden lg:flex items-center">
                     <PremiumButton label="Dashboard" onClick={onDashboard} />
-
-
-
                 </div>
 
                 {/* Mobile Controls */}

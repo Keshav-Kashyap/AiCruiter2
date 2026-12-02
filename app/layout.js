@@ -4,8 +4,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Provider from "./provider";
 import { Toaster } from "sonner";
-import Image from "next/image";
-import { ThemeProvider } from "next-themes";
 import ProgressBarLoading from "@/components/ProgressBarLoading";
 
 
@@ -33,7 +31,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <link rel="icon" href="/logo2.png" type="image/png" />
         <title>AiCruiter</title>
@@ -41,11 +39,9 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Provider>
-          <ThemeProvider attribute="class" defaultTheme="dark">
-            <ProgressBarLoading />
-            {children}
-            <Toaster />
-          </ThemeProvider>
+          <ProgressBarLoading />
+          {children}
+          <Toaster />
         </Provider>
       </body>
     </html>

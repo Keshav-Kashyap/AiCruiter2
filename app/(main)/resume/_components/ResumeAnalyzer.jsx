@@ -108,23 +108,23 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
     };
 
     return (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
+        <div className="bg-card rounded-xl shadow-lg border border-border p-8">
             <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                    <Sparkles className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                <div className="p-3 bg-primary/15 rounded-lg">
+                    <Sparkles className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">AI Resume Analyzer</h2>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Upload your resume to get instant AI-powered analysis</p>
+                    <h2 className="text-2xl font-bold text-card-foreground">AI Resume Analyzer</h2>
+                    <p className="text-sm text-muted-foreground">Upload your resume to get instant AI-powered analysis</p>
                 </div>
             </div>
 
             {/* Upload Area */}
             <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-foreground/85 mb-2">
                     Upload Resume
                 </label>
-                <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+                <div className="border-2 border-dashed border-input-border rounded-lg p-8 text-center hover:border-primary transition-colors">
                     <input
                         type="file"
                         accept=".pdf,.docx,.txt"
@@ -141,8 +141,8 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
                             <>
                                 <FileText className="w-12 h-12 text-green-600 dark:text-green-400" />
                                 <div>
-                                    <p className="text-sm font-medium text-gray-900 dark:text-white">{file.name}</p>
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    <p className="text-sm font-medium text-card-foreground">{file.name}</p>
+                                    <p className="text-xs text-muted-foreground">
                                         {(file.size / 1024).toFixed(2)} KB
                                     </p>
                                 </div>
@@ -162,10 +162,10 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
                             <>
                                 <Upload className="w-12 h-12 text-gray-400" />
                                 <div>
-                                    <p className="text-sm font-medium text-gray-900 dark:text-white">
+                                    <p className="text-sm font-medium text-card-foreground">
                                         Click to upload or drag and drop
                                     </p>
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    <p className="text-xs text-muted-foreground">
                                         PDF, DOCX, or TXT (Max 5MB)
                                     </p>
                                 </div>
@@ -179,10 +179,10 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
             {analyzing && (
                 <div className="mb-6">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        <span className="text-sm font-medium text-foreground/85">
                             Analyzing Resume...
                         </span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">
+                        <span className="text-sm text-muted-foreground">
                             {uploadProgress}%
                         </span>
                     </div>
@@ -194,7 +194,7 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
             <Button
                 onClick={analyzeResume}
                 disabled={!file || analyzing}
-                className="w-full h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold"
+                className="btn-primary w-full h-12 font-semibold"
             >
                 {analyzing ? (
                     <>
@@ -210,9 +210,9 @@ const ResumeAnalyzer = ({ onAnalysisComplete, analysisData }) => {
             </Button>
 
             {/* Quick Info */}
-            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                <h4 className="text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2">What you'll get:</h4>
-                <ul className="space-y-1 text-xs text-blue-700 dark:text-blue-400">
+            <div className="mt-6 p-4 bg-primary/10 rounded-lg border border-primary/25">
+                <h4 className="text-sm font-semibold text-card-foreground mb-2">What you'll get:</h4>
+                <ul className="space-y-1 text-xs text-muted-foreground">
                     <li className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4" />
                         Overall resume score (0-100)

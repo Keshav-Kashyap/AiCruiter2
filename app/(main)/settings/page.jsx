@@ -199,30 +199,33 @@ export default function UserSettings() {
 
     if (!user) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4 bg-gray-50 dark:bg-gray-900">
+            <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4 bg-background">
                 <div className="relative">
-                    <div className="w-16 h-16 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
-                    <div className="absolute top-0 left-0 w-16 h-16 rounded-full border-4 border-blue-300 opacity-30 animate-ping"></div>
+                    <div className="w-16 h-16 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+                    <div className="absolute top-0 left-0 w-16 h-16 rounded-full border-4 border-primary/30 opacity-30 animate-ping"></div>
                 </div>
-                <p className="text-sm text-gray-500 dark:text-gray-400 animate-pulse">Loading user data...</p>
+                <p className="text-sm text-muted-foreground animate-pulse">Loading user data...</p>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-6 transition-all duration-300">
-            <div className="max-w-2xl mx-auto">
+        <div className="min-h-screen bg-background py-6 px-2 sm:px-6 transition-all duration-300">
+            <div className="max-w-3xl mx-auto space-y-6">
                 {/* Header */}
-                <div className="mb-8">
-                    <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent mb-3">
-                        Settings
-                    </h1>
-                    <p className="text-gray-600 dark:text-gray-400">Manage your profile and account settings</p>
-                    <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-3"></div>
+                <div className="flex items-center justify-between p-6 bg-card rounded-2xl border border-border shadow-sm">
+                    <div>
+                        <h1 className="text-2xl font-bold text-card-foreground tracking-tight">
+                            Settings
+                        </h1>
+                        <p className="text-sm text-muted-foreground mt-1">
+                            Manage your profile and account settings
+                        </p>
+                    </div>
                 </div>
 
                 {/* Profile Card */}
-                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-blue-100/50 dark:border-gray-700/50 overflow-hidden">
+                <div className="bg-card rounded-2xl shadow-lg border border-border overflow-hidden">
                     <ProfileHeader
                         isEditing={isEditing}
                         setIsEditing={setIsEditing}
@@ -231,7 +234,7 @@ export default function UserSettings() {
                         loading={loading}
                     />
 
-                    <div className="p-8">
+                    <div className="p-6 sm:p-8">
                         <ProfilePhoto
                             user={user}
                             isEditing={isEditing}
@@ -251,19 +254,16 @@ export default function UserSettings() {
                 </div>
 
                 {/* Danger Zone */}
-                <div className="mt-8 bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 backdrop-blur-sm rounded-2xl border border-red-200/50 dark:border-red-800/50 p-6 shadow-lg">
+                <div className="bg-card rounded-2xl border border-destructive/30 p-6 shadow-lg">
                     <div className="flex items-center gap-4 mb-6">
-                        <div className="relative">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-red-500 to-pink-500 rounded-full blur opacity-30"></div>
-                            <div className="relative w-10 h-10 bg-gradient-to-r from-red-500 to-pink-600 rounded-full flex items-center justify-center shadow-lg">
-                                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                                </svg>
-                            </div>
+                        <div className="w-10 h-10 bg-destructive/15 border border-destructive/30 rounded-xl flex items-center justify-center shrink-0">
+                            <svg className="w-5 h-5 text-destructive" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                            </svg>
                         </div>
                         <div>
-                            <h3 className="text-xl font-bold text-red-800 dark:text-red-300">Danger Zone</h3>
-                            <p className="text-sm text-red-600 dark:text-red-400">Irreversible actions that affect your account</p>
+                            <h3 className="text-lg font-bold text-card-foreground">Account Session</h3>
+                            <p className="text-sm text-muted-foreground">Sign out of your account on this device</p>
                         </div>
                     </div>
 

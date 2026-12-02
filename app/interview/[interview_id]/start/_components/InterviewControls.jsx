@@ -17,7 +17,7 @@ const InterviewControls = ({
     onExtendDuration,
 }) => {
     return (
-        <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg flex flex-col items-center justify-center h-60 p-6 mb-6'>
+        <div className='bg-card border border-border rounded-xl shadow-lg flex flex-col items-center justify-center h-60 p-6 mb-6'>
             <div className='flex items-center justify-center gap-4 sm:gap-6 mb-6 flex-wrap'>
                 {!isCallActive && !loading && (
                     <button
